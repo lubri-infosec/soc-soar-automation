@@ -8,11 +8,11 @@
 
 < Здесь будет схема png >
 
-< **`OPNsense-Gateway`** (`10.20.1.1`) — шлюз, межсетевой экран, DHCP/DNS и сетевая система обнаружения вторжений **Suricata IDS**. Инспектирует трафик в сегменте `soc-lan`, блокирует угрозы по команде от SOAR через API и пересылает сетевые алерты в SIEM.
-< **`SIEM-OpenSearch`** (`10.20.1.10`) — сервер мониторинга на базе Ubuntu Server 24.04 LTS. Установлен полный стек **Wazuh** (Indexer, Server, Dashboard на базе **OpenSearch**) с настроенными лимитами JVM Heap под 16 ГБ ОЗУ. Принимает события с агентов и логи Suricata, запускает вебхуки в SOAR.
-< **`SOAR-Server`** (`10.20.1.20`) — сервер автоматизации и управления инцидентами на базе Ubuntu Server 24.04 LTS + Docker. Развернута визуальная SOAR-платформа **Shuffle** для оркестрации плейбуков и IRP-система **DFIR-IRIS** для ведения и расследования кейсов.
-< **`Victim-Web`** (`10.20.1.30`) — целевой веб-сервер (Ubuntu Server + Docker) с уязвимым приложением (OWASP Juice Shop / DVWA) и установленным **Wazuh Agent**. Выступает основной мишенью при имитации веб- и сетевых атак.
-< **`SOC-Manager-ARM`** (`10.20.1.50`) — рабочее место SOC-аналитика (Ubuntu Linux Desktop) для доступа к веб-интерфейсам OpenSearch, Shuffle, DFIR-IRIS и проведения атакующих сценариев (Pentest).
+* < **`OPNsense-Gateway`** (`10.20.1.1`) — шлюз, межсетевой экран, DHCP/DNS и сетевая система обнаружения вторжений **Suricata IDS**. Инспектирует трафик в сегменте `soc-lan`, блокирует угрозы по команде от SOAR через API и пересылает сетевые алерты в SIEM.
+* < **`SIEM-OpenSearch`** (`10.20.1.10`) — сервер мониторинга на базе Ubuntu Server 24.04 LTS. Установлен полный стек **Wazuh** (Indexer, Server, Dashboard на базе **OpenSearch**) с настроенными лимитами JVM Heap под 16 ГБ ОЗУ. Принимает события с агентов и логи Suricata, запускает вебхуки в SOAR.
+* < **`SOAR-Server`** (`10.20.1.20`) — сервер автоматизации и управления инцидентами на базе Ubuntu Server 24.04 LTS + Docker. Развернута визуальная SOAR-платформа **Shuffle** для оркестрации плейбуков и IRP-система **DFIR-IRIS** для ведения и расследования кейсов.
+* < **`Victim-Web`** (`10.20.1.30`) — целевой веб-сервер (Ubuntu Server + Docker) с уязвимым приложением (OWASP Juice Shop / DVWA) и установленным **Wazuh Agent**. Выступает основной мишенью при имитации веб- и сетевых атак.
+* < **`SOC-Manager-ARM`** (`10.20.1.50`) — рабочее место SOC-аналитика (Ubuntu Linux Desktop) для доступа к веб-интерфейсам OpenSearch, Shuffle, DFIR-IRIS и проведения атакующих сценариев (Pentest).
 
 ## Что будет сделано
 
@@ -44,9 +44,9 @@
 
 Все документы и полный отчет будут лежать в папке **[/docs](./docs)**:
 
-< **[Портфолио](./docs/portfolio.pdf)** — полное описание стенда, настройка OPNsense, Suricata, OpenSearch, Shuffle и DFIR-IRIS.
-< **[Playbook_SOP](./docs/reglamentforsoc.pdf)** — регламент реагирования на инциденты для аналитиков SOC L1/L2.
-< **[Incident_Report](./docs/incident_info.pdf)** — отчет о расследовании инцидента по итогам тестирования.
+* < **[Портфолио](./docs/portfolio.pdf)** — полное описание стенда, настройка OPNsense, Suricata, OpenSearch, Shuffle и DFIR-IRIS.
+* < **[Playbook_SOP](./docs/reglamentforsoc.pdf)** — регламент реагирования на инциденты для аналитиков SOC L1/L2.
+* < **[Incident_Report](./docs/incident_info.pdf)** — отчет о расследовании инцидента по итогам тестирования.
 
 Все скриншоты и схемы лежат в папке **[/assets](./assets)**:
 
