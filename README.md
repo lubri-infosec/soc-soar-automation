@@ -26,8 +26,17 @@
 
 * Развернут выделенный сервер **SIEM-OpenSearch** на базе Ubuntu Server со статическим IP-адресом `10.20.1.10/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH (socadmin).
 * Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки `/swapfile` 2G с фиксацией в `/etc/fstab`.
-* С помощью официального инсталлятора утилиты Linux `wget` развернут стек **Wazuh SIEM** через флаг `all-in-one`(Wazuh Indexer на базе OpenSearch, Wazuh Server, Filebeat и Wazuh Dashboard).
-* Проведена оптимизация потребления оперативной памяти: размер кучи JVM (Heap) для **Wazuh Indexer** ограничен до 1.5 GB (`-Xms1536m` / `-Xmx1536m`) в `/etc/wazuh-indexer/jvm.options` для стабильной работы всего стенда.
+```bash
+sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+```
+* С помощью официального инсталлятора утилиты Linux `wget` развернут стек **Wazuh SIEM** через флаг `-a` (Wazuh Indexer,Server, Filebeat и Dashboard).
+* Проведена оптимизация потребления оперативной памяти: размер кучи JVM (Heap) для **Wazuh Indexer** ограничен до 1.5 GB (`-Xms1536m` / `-Xmx1536m`) в `/etc/wazuh-indexer/jvm.options` для стабильной работы всего стенда и проверен статус через `systemctl`.
+```bash
+sudo sed -i 's/-Xms[0-9]*[gm]/-Xms1536m/g; s/-Xmx[0-9]*[gm]/-Xmx1536m/g' /etc/wazuh-indexer/jvm.options
+sudo systemctl restart wazuh-indexer
+sudo systemctl status wazuh-indexer --no-pager | grep Active
+```
 
 ### Развертывание SOAR Shuffle и IRP-системы DFIR-IRIS
 
