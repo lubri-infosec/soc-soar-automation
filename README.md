@@ -26,7 +26,7 @@
 
 * Развернут выделенный сервер **SIEM-OpenSearch** на базе Ubuntu Server со статическим IP-адресом `10.20.1.10/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH (socadmin).
 * Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки `/swapfile` 2G с фиксацией в `/etc/fstab`.
-* С помощью официального инсталлятора утилиты Linux `wget` развернут стек **Wazuh SIEM** через флаг -a `all-in-one`(Wazuh Indexer на базе OpenSearch, Wazuh Server, Filebeat и Wazuh Dashboard).
+* С помощью официального инсталлятора утилиты Linux `wget` развернут стек **Wazuh SIEM** через флаг `all-in-one`(Wazuh Indexer на базе OpenSearch, Wazuh Server, Filebeat и Wazuh Dashboard).
 * Проведена оптимизация потребления оперативной памяти: размер кучи JVM (Heap) для **Wazuh Indexer** ограничен до 1.5 GB (`-Xms1536m` / `-Xmx1536m`) в `/etc/wazuh-indexer/jvm.options` для стабильной работы всего стенда.
 
 ### Развертывание SOAR Shuffle и IRP-системы DFIR-IRIS
