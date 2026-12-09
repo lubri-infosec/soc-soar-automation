@@ -41,7 +41,11 @@ sudo systemctl status wazuh-indexer --no-pager | grep Active
 ### Развертывание SOAR Shuffle и IRP-системы DFIR-IRIS
 
 * Развернут выделенный сервер **SOAR-Server** (`soar-server`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.20/24` (шлюз `10.20.1.1`) и доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
-* < Расширение LVM тома >
+* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства и проверена связность с внешней сетью через (`OPNsense-Gateway`).
+```bash
+sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+ping -c 3 8.8.8.8
+```
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
