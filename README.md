@@ -24,7 +24,7 @@
 
 ### Развертывание SIEM Wazuh (OpenSearch) и оптимизация памяти
 
-* Развернут выделенный сервер **SIEM-OpenSearch** на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.10/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH с дальнейшей реализации ключей (socadmin).
+* Развернут выделенный сервер **SIEM-OpenSearch** (`siem-opensearch`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.10/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
 * Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки `/swapfile` 2G с фиксацией в `/etc/fstab`.
 ```bash
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
@@ -40,7 +40,8 @@ sudo systemctl status wazuh-indexer --no-pager | grep Active
 
 ### Развертывание SOAR Shuffle и IRP-системы DFIR-IRIS
 
-< В процессе >
+* Развернут выделенный сервер **SOAR-Server** (`soar-server`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.20/24` (шлюз `10.20.1.1`) и доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
+* < Расширение LVM тома >
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
