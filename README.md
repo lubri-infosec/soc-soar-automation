@@ -25,7 +25,7 @@
 ### Развертывание SIEM Wazuh (OpenSearch) и оптимизация памяти
 
 * Развернут выделенный сервер **SIEM-OpenSearch** (`siem-opensearch`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.10/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
-* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки `/swapfile` 2G с фиксацией в `/etc/fstab`.
+* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки объемом 2G с фиксацией в `/etc/fstab`.
 ```bash
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
@@ -41,7 +41,7 @@ sudo systemctl status wazuh-indexer --no-pager | grep Active
 ### Развертывание SOAR Shuffle и IRP-системы DFIR-IRIS
 
 * Развернут выделенный сервер **SOAR-Server** (`soar-server`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.20/24` (шлюз `10.20.1.1`) и доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
-* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства и проверена связность с внешней сетью `ping`.
+* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства и проверена связность с внешней сетью межсетевого экрана через `ping`.
 ```bash
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 ping -c 3 8.8.8.8
@@ -69,6 +69,8 @@ ping -c 3 8.8.8.8
 
 Все скриншоты и схемы лежат в папке **[/assets](./assets)**:
 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 Все рабочие конфигурации ключевых узлов лежат в папке **[/configs](./configs)**:
 
-
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
