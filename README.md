@@ -52,7 +52,7 @@ sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapf
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
 ```
-* Установлены **Docker Engine** (`docker.io`), плагин **Docker Compose v2** (`docker-compose-v2`) и `git` из репозитория Ubuntu. Служба Docker включена в автозагрузку, а пользователь socadmin добавлен в группу (`docker`) для управления контейнерами без прав суперпользователя:
+* Установлены **Docker Engine** (`docker.io`), плагин **Docker Compose v2** и `git` из репозитория Ubuntu. Служба Docker включена в автозагрузку, а пользователь socadmin добавлен в группу (`docker`) для управления контейнерами без прав суперпользователя:
 ```bash
 sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2 git
 sudo systemctl enable --now docker
