@@ -59,6 +59,12 @@ sudo systemctl enable --now docker
 sudo usermod -aG docker "$USER"
 docker compose version
 ```
+* Клонирован официальный репозиторий **Shuffle SOAR**, назначены права владельца (UID / GID) `1000:1000` на каталог хранения базы Shuffle для корректной работы непривилегированного контейнера OpenSearch, а размер кучи JVM для (`shuffle-opensearch`) ограничен до 1 GB (`-Xms1024m -Xmx1024m`):
+```bash
+BASE="https://github.com"; git clone "$BASE/Shuffle/Shuffle.git" && cd Shuffle
+sudo chown -R 1000:1000 shuffle-database
+sed -i 's/-Xms[0-9]*[gm] -Xmx[0-9]*[gm]/-Xms1024m -Xmx1024m/g' docker-compose.yml
+```
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
