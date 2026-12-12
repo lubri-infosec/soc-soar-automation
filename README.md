@@ -46,6 +46,12 @@ sudo systemctl status wazuh-indexer --no-pager | grep Active
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 ping -c 3 8.8.8.8
 ```
+* Подготовлена подсистема памяти и параметры ядра для работы контейнеров OpenSearch в составе Shuffle: добавлен файл подкачки объемом 2G с фиксацией в `/etc/fstab` и увеличен лимит областей виртуальной памяти (`vm.max_map_count=262144`) в `/etc/sysctl.conf`:
+```bash
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+```
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
