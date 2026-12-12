@@ -65,7 +65,7 @@ BASE="https://github.com"; git clone "$BASE/Shuffle/Shuffle.git" && cd Shuffle
 sudo chown -R 1000:1000 shuffle-database
 sed -i 's/-Xms[0-9]*[gm] -Xmx[0-9]*[gm]/-Xms1024m -Xmx1024m/g' docker-compose.yml
 ```
-* Запущены и проверены все микросервисы стека Shuffle в Docker (frontend, backend, opensearch, orborus, security). Доступ к веб-интерфейсу доступен `http://10.20.1.20:3001` и на `https://10.20.1.20:3443` с SSL-сертификатом:
+* Запущены и проверены все микросервисы стека Shuffle в Docker (frontend, backend, opensearch, orborus, security). Доступ к веб-интерфейсу доступен **`http://10.20.1.20:3001`** и на **`https://10.20.1.20:3443`** с SSL-сертификатом:
 ```bash
 docker compose up -d
 docker compose ps
