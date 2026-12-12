@@ -14,7 +14,7 @@
 * < **`Victim-Web`** (`10.20.1.30`) — целевой веб-сервер (Ubuntu Server + Docker) с уязвимым приложением (OWASP Juice Shop / DVWA) и установленным **Wazuh Agent**. Выступает основной мишенью при имитации веб- и сетевых атак.
 * < **`SOC-Manager-ARM`** (`10.20.1.50`) — рабочее место SOC-аналитика (Ubuntu Linux Desktop) для доступа к веб-интерфейсам OpenSearch, Shuffle, DFIR-IRIS и проведения атакующих сценариев (Pentest).
 
-## Что будет сделано
+## Что будет сделано:
 
 ### Сеть, шлюз OPNsense и сетевой IDS Suricata
 
@@ -25,13 +25,13 @@
 ### Развертывание SIEM Wazuh (OpenSearch) и оптимизация памяти
 
 * Развернут выделенный сервер **SIEM-OpenSearch** (`siem-opensearch`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.10/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
-* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки объемом 2G с фиксацией в `/etc/fstab`.
+* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства для предотвращения блокировок индексации OpenSearch, а также добавлен файл подкачки объемом 2G с фиксацией в `/etc/fstab`:
 ```bash
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
 ```
 * С помощью официального инсталлятора утилиты Linux `wget` развернут стек **Wazuh SIEM** через флаг `-a` (Wazuh Indexer, Server, Manager и Dashboard).
-* Проведена оптимизация потребления оперативной памяти: размер кучи JVM (Heap) для **Wazuh Indexer** ограничен до 1.5 GB (`-Xms1536m` / `-Xmx1536m`) в `/etc/wazuh-indexer/jvm.options` для стабильной работы всего стенда и проверен статус через `systemctl`.
+* Проведена оптимизация потребления оперативной памяти: размер кучи JVM (Heap) для **Wazuh Indexer** ограничен до 1.5 GB (`-Xms1536m` / `-Xmx1536m`) в `/etc/wazuh-indexer/jvm.options` для стабильной работы всего стенда и проверен статус через `systemctl`:
 ```bash
 sudo sed -i 's/-Xms[0-9]*[gm]/-Xms1536m/g; s/-Xmx[0-9]*[gm]/-Xmx1536m/g' /etc/wazuh-indexer/jvm.options
 sudo systemctl restart wazuh-indexer
@@ -41,7 +41,7 @@ sudo systemctl status wazuh-indexer --no-pager | grep Active
 ### Развертывание SOAR Shuffle и IRP-системы DFIR-IRIS
 
 * Развернут выделенный сервер **SOAR-Server** (`soar-server`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.20/24` (шлюз `10.20.1.1`) и доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
-* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства и проверена связность с внешней сетью межсетевого экрана через `ping`.
+* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства и проверена связность с внешней сетью межсетевого экрана через `ping`:
 ```bash
 sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 ping -c 3 8.8.8.8
