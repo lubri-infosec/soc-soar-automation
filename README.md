@@ -65,6 +65,11 @@ BASE="https://github.com"; git clone "$BASE/Shuffle/Shuffle.git" && cd Shuffle
 sudo chown -R 1000:1000 shuffle-database
 sed -i 's/-Xms[0-9]*[gm] -Xmx[0-9]*[gm]/-Xms1024m -Xmx1024m/g' docker-compose.yml
 ```
+* Запущены и проверены все микросервисы стека Shuffle в Docker (shuffle-frontend, backend, opensearch, orborus, security). Доступ к веб-интерфейсу доступен через :
+```bash
+docker compose up -d
+docker compose ps
+```
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
