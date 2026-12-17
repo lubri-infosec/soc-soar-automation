@@ -87,7 +87,7 @@ sudo apt-get update && sudo apt-get install -y docker.io
 sudo systemctl enable --now docker
 sudo usermod -aG docker "\$USER"
 ```
-* Развернут и запущен в фоновом режиме контейнер с уязвимым веб-приложением **DVWA** (`vulnerables/web-dvwa`) на порту `80/TCP` с политикой автоматического перезапуска (`--restart unless-stopped`). Доступность приложения подтверждена ответом `HTTP/1.1 302 Found`:
+* Развернут и запущен в фоновом режиме контейнер с уязвимым веб-приложением **DVWA** (`vulnerables/web-dvwa`) на порту `80/TCP` с политикой автоматического перезапуска. Доступность приложения подтверждена ответом `HTTP/1.1 302 Found`:
 ```bash
 sudo docker run -d --name dvwa --restart unless-stopped -p 80:80 vulnerables/web-dvwa
 curl -I http://localhost
