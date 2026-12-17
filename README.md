@@ -81,7 +81,7 @@ sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapf
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ping -c 3 8.8.8.8
 ```
-* Установлен **Docker Engine** (`docker.io`), служба включена в автозагрузку, а пользователь socadmin добавлен в группу docker:
+* Установлен **Docker Engine** (`docker.io`), служба включена в автозагрузку, а пользователь socadmin добавлен в группу (`docker`):
 ```bash
 sudo apt-get update && sudo apt-get install -y docker.io
 sudo systemctl enable --now docker
