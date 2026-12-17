@@ -96,6 +96,7 @@ sudo usermod -aG docker "$USER"
 sudo docker run -d --name dvwa --restart unless-stopped -p 80:80 vulnerables/web-dvwa
 curl -I http://localhost
 ```
+* Выполнена инициализация базы данных DVWA через веб-интерфейс и установлен уровень защиты (`Security Level: Low`) для отработки и фиксации веб-атак (SQLi, Brute Force, Command Injection) в SIEM.
 
 ###  Настройка плейбуков автоматизации (SOAR Playbooks)
 
