@@ -6,7 +6,7 @@
 
 Весь контур работает в изолированной виртуальной сети **`soc-lan`** (`10.20.1.0/24`) внутри Oracle VirtualBox:
 
-< Здесь будет схема png >
+<img width="1477" height="907" alt="topology" src="https://github.com/user-attachments/assets/c9b8ae37-d4f9-4bac-8a60-f5159ad65e11" />
 
 * < **`OPNsense-Gateway`** (`10.20.1.1`) — шлюз, межсетевой экран, DHCP/DNS и сетевая система обнаружения вторжений **Suricata IDS**. Инспектирует трафик в сегменте `soc-lan`, блокирует угрозы по команде от SOAR через API и пересылает сетевые алерты в SIEM.
 * < **`SIEM-OpenSearch`** (`10.20.1.10`) — сервер мониторинга на базе Ubuntu Live Server. Установлен полный стек **Wazuh** (Indexer, Server, Manager, Dashboard на базе **OpenSearch**) с настроенными лимитами JVM Heap под 4 ГБ ОЗУ. Принимает события с агентов и логи Suricata, запускает вебхуки в SOAR.
