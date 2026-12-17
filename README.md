@@ -85,7 +85,7 @@ ping -c 3 8.8.8.8
 ```bash
 sudo apt-get update && sudo apt-get install -y docker.io
 sudo systemctl enable --now docker
-sudo usermod -aG docker "\$USER"
+sudo usermod -aG docker "$USER"
 ```
 * Развернут и запущен в фоновом режиме контейнер с уязвимым веб-приложением **DVWA** (`vulnerables/web-dvwa`) на порту `80/TCP` с политикой автоматического перезапуска. Доступность приложения подтверждена ответом `HTTP/1.1 302 Found`:
 ```bash
