@@ -74,6 +74,13 @@ docker compose ps
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
 * Развернут выделенный сервер **Victim-Web** (`victim-web`) на базе Ubuntu Live Server со статическим (manual) IPv4-адресом `10.20.1.30/24` (шлюз `10.20.1.1`) и настроенным доступом по SSH с дальнейшим входом по SSH-ключам (socadmin).
+* Выполнено расширение логического тома LVM (`/dev/ubuntu-vg/ubuntu-lv`) на 100% доступного дискового пространства, добавлен файл подкачки `/swapfile` объемом 1G с фиксацией в `/etc/fstab` и проверена связность с внешней сетью:
+```bash
+sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+ping -c 3 8.8.8.8
+```
 
 ###  Настройка плейбуков автоматизации (SOAR Playbooks)
 
