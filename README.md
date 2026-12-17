@@ -102,6 +102,11 @@ sudo docker run -d --name dvwa --restart unless-stopped -p 80:80 vulnerables/web
 curl -I http://localhost
 ```
 * Выполнена инициализация базы данных DVWA через веб-интерфейс и установлен уровень защиты (`Security Level: Low`) для отработки и фиксации веб-атак (SQLi, Brute Force, Command Injection) в SIEM.
+* На узел **Victim-Web** установлен и запущен **Wazuh Agent**, подключенный к менеджеру (`10.20.1.10`). Статус Active подтверждeн в Wazuh Dashboard:
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now wazuh-agent
+```
 
 ###  Настройка плейбуков автоматизации (SOAR Playbooks)
 
