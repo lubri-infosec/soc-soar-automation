@@ -112,6 +112,13 @@ curl -I http://localhost
 sudo systemctl daemon-reload
 sudo systemctl enable --now wazuh-agent
 ```
+* Для фиксации веб-атак в SIEM каталог логов Apache внутри контейнера DVWA смонтирован на хост (`/var/log/dvwa:/var/log/apache2`), а в конфигурацию агента `/var/ossec/etc/ossec.conf` добавлен сбор `/var/log/dvwa/access.log` в формате `apache`. Проведена тестовая атака SQL Injection (`1' UNION SELECT 1,2#`), успешно зафиксированная в Wazuh Dashboard правилом `rule.id 31106` (`A web attack returned code 200 (success)`):
+```bash
+sudo mkdir -p /var/log/dvwa
+sudo docker rm -f dvwa
+sudo docker run -d --name dvwa --restart unless-stopped -p 80:80 -v /var/log/dvwa:/var/log/apache2 vulnerables/web-dvwa
+sudo systemctl restart wazuh-agent
+```
 
 ###  Настройка плейбуков автоматизации (SOAR Playbooks)
 
