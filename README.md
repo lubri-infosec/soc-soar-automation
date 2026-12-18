@@ -82,6 +82,7 @@ sed -i 's/-Xms[0-9]*[gm] -Xmx[0-9]*[gm]/-Xms1024m -Xmx1024m/g' docker-compose.ym
 docker compose up -d
 docker compose ps
 ```
+* На узел **SOAR-Server** (`10.20.1.20`) установлен и запущен **Wazuh Agent**, подключенный к менеджеру `10.20.1.10`.
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
