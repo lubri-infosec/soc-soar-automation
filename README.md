@@ -30,6 +30,7 @@ route -p add 10.20.1.0 mask 255.255.255.0 192.168.56.2
 sudo ss -ulnp | grep 514
 sudo tcpdump -i enp0s3 udp port 514 -n -c 5
 ```
+* Активирована система обнаружения вторжений **Suricata IDS** на интерфейсах `LAN` и `OPT1` с движком сопоставления сигнатур Aho-Corasick, загружены наборы правил ET open (emerging-scan, emerging-sql, emerging-web_server, emerging-web_specific_apps, emerging-exploit) и включена передача алертов в общий поток Syslog.
 
 ### Развертывание SIEM Wazuh (OpenSearch) и оптимизация памяти
 
