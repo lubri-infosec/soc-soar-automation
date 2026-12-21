@@ -127,7 +127,7 @@ sudo systemctl restart wazuh-agent
 
 ###  Настройка плейбуков автоматизации (SOAR Playbooks)
 
-* Настроена автоматическая передача алертов из **Wazuh SIEM** в **Shuffle SOAR**: в конфигурацию менеджера `/var/ossec/etc/ossec.conf` на `siem-opensearch` через SSH добавлен нативный модуль `<integration>` (`name: shuffle`) с порогом критичности `level >= 6` и форматом JSON, указывающий на целевой Webhook URI плейбука:
+* Настроена автоматическая передача алертов из **Wazuh SIEM** в **Shuffle SOAR**: в конфигурацию менеджера `/var/ossec/etc/ossec.conf` на `siem-opensearch` через SSH добавлен нативный модуль `<integration>` с порогом критичности `level >= 6` и форматом JSON, указывающий на целевой Webhook URI плейбука:
 
 ### Имитация атак и проверка реагирования (End-to-End)
 
