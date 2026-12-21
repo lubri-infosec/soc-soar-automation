@@ -131,6 +131,7 @@ sudo systemctl restart wazuh-agent
 ```cmd
 ssh socadmin@10.20.1.10
 sudo nano /var/ossec/etc/ossec.conf
+sudo systemctl restart wazuh-manager
 ```
 
 ```xml
