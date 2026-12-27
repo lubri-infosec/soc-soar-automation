@@ -89,6 +89,15 @@ docker compose ps
 ```bash
 curl -X POST "http://10.20.1.20:3001/api/v1/hooks/webhook_fa0d97e9-dee5-42ac-9272-2aa9f357e2d3" -H "Content-Type: application/json" -d '{"rule":{"id":"31106","level":6,"description":"A web attack returned code 200 (success)"},"agent":{"name":"victim-web","ip":"10.20.1.30"},"data":{"srcip":"192.168.56.1"}}'
 ```
+* На узле **SOAR-Server** развернута IRP-система **DFIR-IRIS** v2.4.18: клонирован официальный репозиторий `iris-web`, веб-интерфейс переведен на порт `8443/HTTPS` во избежание конфликтов портов, запущены микросервисы в Docker и сгенерирован API-ключ администратора для интеграции Shuffle:
+```bash
+cd ~/Shuffle && docker compose stop && cd ~
+BASE="https://github.com"; git clone "${BASE}/dfir-iris/iris-web.git" && cd iris-web
+git checkout v2.4.18
+cp .env.model .env
+sed -i 's/INTERFACE_HTTPS_PORT=443/INTERFACE_HTTPS_PORT=8443/g' .env
+docker compose pull && docker compose up -d
+```
 
 ### Подготовка атакуемого веб-сервера (Victim-Web)
 
