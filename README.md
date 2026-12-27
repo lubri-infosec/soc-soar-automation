@@ -160,7 +160,7 @@ sudo systemctl restart wazuh-manager
 ### Имитация атак и проверка реагирования (End-to-End)
 
 * С хост-машины (`192.168.56.1`) проведена имитация атаки **SQL Injection** (`1' UNION SELECT 1,2#`) на веб-приложение **DVWA** (`http://10.20.1.30`).\
-* Событие из журнала `/var/log/dvwa/access.log` считано агентом `victim-web` и передано в **Wazuh SIEM**, где сработало правило `31106` (`A web attack returned code 200 (success)).
+* Событие из журнала `/var/log/dvwa/access.log` считано агентом `victim-web` и передано в **Wazuh SIEM**, где сработало правило `31106` (`A web attack returned code 200 (success)`).
 
 ## Что лежит в папках
 
