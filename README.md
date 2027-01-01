@@ -182,3 +182,4 @@ sudo systemctl restart wazuh-manager
 * **[shuffle_docker-compose.yml](./configs/shuffle_docker-compose.yml)** — конфигурация микросервисов Shuffle SOAR с оптимизацией лимитов памяти JVM для стабильной работы в ограниченной среде.
 * **[iris_docker-compose.yml](./configs/iris_docker-compose.yml)** — конфигурация стека IRP-системы DFIR-IRIS, развернутой для ведения карточек инцидентов и расследований.
 * **[wazuh_alert_triage.json](./configs/wazuh_alert_triage.json)** — обезличенный экспорт плейбука из Shuffle SOAR: прием вебхуков от SIEM, ветвление с фильтрацией фонового шума (CIS Benchmark) и автоматическое создание кейса в DFIR-IRIS через REST API.
+* **[soar_ossec.conf](./configs/soar_ossec.conf)** — конфигурация Wazuh Agent на сервере автоматизации и реагирования SOAR-Server.
