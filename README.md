@@ -176,4 +176,4 @@ sudo systemctl restart wazuh-manager
 
 
 Все рабочие конфигурации ключевых узлов лежат в папке **[/configs](./configs)**:
-* [`opnsense-config.xml`](./configs/opnsense-config.xml) — обезличенный конфиг межсетевого экрана: сегментация интерфейсов LAN, WAN, OPT1, правила NAT/Firewall, пересылка логов по Syslog (UDP 514) и конфигурация сетевой IDS (Suricata).
+* **[opnsense-config.xml](./configs/opnsense-config.xml)** — обезличенный конфиг межсетевого экрана: сегментация интерфейсов LAN, WAN, OPT1, правила NAT/Firewall, пересылка логов по Syslog (UDP 514) и конфигурация сетевой IDS (Suricata).
