@@ -1,0 +1,14 @@
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      addresses:
+      - "10.20.1.30/24"
+      nameservers:
+        addresses:
+        - 10.20.1.1
+        - 8.8.8.8
+        search: []
+      routes:
+      - to: "default"
+        via: "10.20.1.1"
