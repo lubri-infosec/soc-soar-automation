@@ -180,3 +180,4 @@ sudo systemctl restart wazuh-manager
 * **[siem_ossec.conf](./configs/siem_ossec.conf)** — конфигурация главного сервера Wazuh Manager: прием Syslog от шлюза, декодирование событий и нативный модуль интеграции для отправки алертов в Shuffle SOAR.
 * **[siem_netplan.yaml](./configs/siem_netplan.yaml)** — сетевая конфигурация статической IP-адресации сервера SIEM в сегменте soc-lan.
 * **[shuffle_docker-compose.yml](./configs/shuffle_docker-compose.yml)** — конфигурация микросервисов Shuffle SOAR с оптимизацией лимитов памяти JVM для стабильной работы в ограниченной среде.
+* **[iris_docker-compose.yml](./configs/iris_docker-compose.yml)** — конфигурация стека IRP-системы DFIR-IRIS, развернутой для ведения карточек инцидентов и расследований.
