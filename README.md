@@ -185,3 +185,4 @@ sudo systemctl restart wazuh-manager
 * **[soar_ossec.conf](./configs/soar_ossec.conf)** — конфигурация Wazuh Agent на сервере автоматизации и реагирования SOAR-Server.
 * **[soar_netplan.yaml](./configs/soar_netplan.yaml)** — сетевая конфигурация статической IP-адресации сервера SOAR-Server.
 * **[victim_ossec.conf](./configs/victim_ossec.conf)** — конфигурация Wazuh Agent на целевом узле Victim-Web со сбором веб-логов контейнера DVWA (access.log) в формате apache.
+* **[victim_netplan.yaml](./configs/victim_netplan.yaml)** — сетевая конфигурация статической IP-адресации целевого веб-сервера Victim-Web.
