@@ -184,3 +184,4 @@ sudo systemctl restart wazuh-manager
 * **[wazuh_alert_triage.json](./configs/wazuh_alert_triage.json)** — обезличенный экспорт плейбука из Shuffle SOAR: прием вебхуков от SIEM, ветвление с фильтрацией фонового шума (CIS Benchmark) и автоматическое создание кейса в DFIR-IRIS через REST API.
 * **[soar_ossec.conf](./configs/soar_ossec.conf)** — конфигурация Wazuh Agent на сервере автоматизации и реагирования SOAR-Server.
 * **[soar_netplan.yaml](./configs/soar_netplan.yaml)** — сетевая конфигурация статической IP-адресации сервера SOAR-Server.
+* **[victim_ossec.conf](./configs/victim_ossec.conf)** — конфигурация Wazuh Agent на целевом узле Victim-Web со сбором веб-логов контейнера DVWA (access.log) в формате apache.
