@@ -179,3 +179,4 @@ sudo systemctl restart wazuh-manager
 * **[opnsense-config.xml](./configs/opnsense-config.xml)** — обезличенный конфиг межсетевого экрана: сегментация интерфейсов LAN, WAN, OPT1, правила NAT/Firewall, пересылка логов по Syslog (UDP 514) и конфигурация сетевой IDS (Suricata).
 * **[siem_ossec.conf](./configs/siem_ossec.conf)** — конфигурация главного сервера Wazuh Manager: прием Syslog от шлюза, декодирование событий и нативный модуль интеграции для отправки алертов в Shuffle SOAR.
 * **[siem_netplan.yaml](./configs/siem_netplan.yaml)** — сетевая конфигурация статической IP-адресации сервера SIEM в сегменте soc-lan.
+* **[shuffle_docker-compose.yml](./configs/shuffle_docker-compose.yml)** — конфигурация микросервисов Shuffle SOAR с оптимизацией лимитов памяти JVM для стабильной работы в ограниченной среде.
