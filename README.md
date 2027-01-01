@@ -167,7 +167,7 @@ sudo systemctl restart wazuh-manager
 
 Все документы и полный отчет будут лежать в папке **[/docs](./docs)**:
 
-* **[Портфолио](./docs/portfolio.pdf)** — полное описание стенда, настройка OPNsense, Suricata, OpenSearch, Shuffle и DFIR-IRIS.
+* **[Project_Portfolio](./docs/portfolio.pdf)** — полное описание стенда, настройка OPNsense, Suricata, OpenSearch, Shuffle и DFIR-IRIS.
 * **[Playbook_SOP](./docs/reglamentforsoc.pdf)** — регламент реагирования на инциденты для аналитиков SOC L1/L2.
 * **[Incident_Report](./docs/incident_info.pdf)** — отчет о расследовании инцидента по итогам тестирования.
 
